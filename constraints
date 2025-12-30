@@ -1,0 +1,75 @@
+//Generate pattern  0102030405
+
+/*class pattern;
+  rand int arr[];
+  
+  constraint C1{ 
+              arr.size()==10;
+    foreach(arr[i])
+    {
+      if (i % 2==0)
+        arr[i]==0;
+      else
+        arr[i]==(i+1)/2;
+    }
+                 
+                   }
+  endclass
+      module test;
+        pattern p;
+        initial begin
+        p=new();
+          p.randomize();
+          $display("The generated pattern is: %p",p.arr);
+        end  
+      endmodule*/
+
+
+
+
+//Generate Pattern of  1020304050
+
+/*class pattern;
+  rand int arr[];
+  constraint c1{
+    arr.size()==12;
+    foreach (arr[i]){
+      if (i % 2==0)
+        arr[i]==(i+1)/2;
+      else 
+        arr[i]== 0;}
+  }
+endclass
+      
+      
+ module test;
+   
+  pattern p;
+   initial begin
+     p=new();
+     p.randomize();
+     $display("The Generated Pattern : %p",p.arr);
+   end
+endmodule*/
+
+
+
+
+// Generate odd numbers 
+/*class pattern;
+  rand int data[10];
+  constraint c1{ foreach (data[i])
+    data[i]==2*i+1;
+    }
+endclass
+
+module test;
+  
+  pattern p;
+  initial begin
+    p=new();
+    p.randomize();
+    $display(" The Generated Pattern : %p",p.data);
+  end
+endmodule
+  */
