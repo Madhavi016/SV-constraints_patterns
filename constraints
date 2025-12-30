@@ -73,3 +73,77 @@ module test;
   end
 endmodule
   */
+
+
+//generate even numbers 
+
+/*class even;
+  rand int  a[10];
+  
+  constraint c1{
+    foreach(a[i])
+      a[i]==2*i;
+  }
+endclass
+
+module test;
+  even e_h;
+  initial begin
+    e_h=new();
+    e_h.randomize();
+    $display("The even numbers: %p",e_h.a);
+  end
+endmodule*/
+
+
+//To generate random values divisible by 5
+
+/*class div_by_5;
+  rand bit [5:0] a;
+
+  constraint c1{a%5==0;}
+  
+  
+endclass
+  module test;
+    div_by_5 d_h;
+    initial begin
+      d_h=new();
+      repeat(10) begin
+      d_h.randomize();
+      $display("The numbers divisible by 5 : %0d",d_h.a);
+    end
+    end
+ endmodule*/
+
+
+//To generate the pattern 5 10 15 20 25 30 35 40 45 
+
+/*class pattern;
+  rand bit [5:0] a;
+  int count;
+  
+  constraint c1{ a ==count*5;}
+  
+  function void post_randomize();
+  
+    count++;
+  endfunction
+   
+endclass
+
+module test;
+  pattern p_h;
+  initial begin
+    
+    p_h=new();
+    p_h.count = -1;
+    repeat(10) begin
+    p_h.randomize();
+    $display("The Sequence: %p",p_h.a);
+    end
+  end
+endmodule*/
+
+
+
