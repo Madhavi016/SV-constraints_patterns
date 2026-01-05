@@ -147,3 +147,129 @@ endmodule*/
 
 
 
+
+
+// Generate  the Pattern 111222333444555
+
+
+/*class pattern;
+  rand int a[];
+  
+  constraint C1{ a.size()==15;
+               
+                foreach (a[i])
+                  a[i]==(i+3)/3;
+               }
+  
+endclass
+ module test;
+   pattern p;
+   initial begin
+     p=new();
+     p.randomize();
+     $display("The generated sequence: %p", p.a);
+   end
+   endmodule*/
+
+
+// write a constraint for 4 bit  dynamic array.the size of array should be between  15 to 20. and there should be even number in odd index and odd  number in even index
+
+
+/*class pattern;
+  rand bit [3:0] a[];
+
+  constraint c1 {
+    a.size() inside {[15:20]};
+  }
+
+  constraint c2 {
+    foreach (a[i])
+      if (i % 2 == 0)
+        a[i][0] == 1;   
+      else
+        a[i][0] == 0;  
+  }
+
+  function void display();
+    integer i;
+    $display("\nArray size = %0d\n", a.size());
+    for (i = 0; i < a.size(); i++) begin
+      if (i % 2 == 0)
+        $write("Index %0d [Even index]  ", i);
+      else
+        $write("Index %0d [Odd index ]  ", i);
+
+      if (a[i] % 2 == 0)
+        $display("Value = %0d [Even number]", a[i]);
+      else
+        $display("Value = %0d [Odd number ]", a[i]);
+    end
+  endfunction
+endclass
+
+
+module test;
+  pattern p;
+  initial begin
+    p = new();
+    if (p.randomize())
+      p.display();
+    else
+      $display("Randomization failed");
+  end
+endmodule
+*/
+
+
+
+// Generate random numbers 50 and 100
+
+
+/*class pattern;
+  rand bit [7:0] a;
+
+  constraint c1 {
+    a inside {[50:100]};
+   }
+endclass
+
+module test;
+  pattern p;
+
+  initial begin
+    p = new();
+
+    repeat (20) begin
+      p.randomize();
+      $display("The generated number: %0d", p.a);
+    end
+  end
+endmodule*/
+
+
+ //Generate Fibonacci sequence
+
+/*class fibonacci;
+  rand int a[];
+  
+  constraint c1{a.size()==10;
+                a[0] ==0;
+                a[1] ==1;
+                foreach (a[i])
+                  if(i > 1)
+                    a[i]== a[i-1]+ a[i-2];
+               
+               
+               }
+endclass
+
+module test;
+  fibonacci f_h;
+  initial begin
+    f_h=new(); 
+    f_h.randomize();
+    $display("The sequence: %p",f_h.a);
+  end
+  
+endmodule*/ 
+
